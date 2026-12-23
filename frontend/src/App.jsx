@@ -46,8 +46,8 @@ function App() {
     })
 
     const mfaDisabled = users.filter(user => !user.mfa).length
-    const oldPasswords = users.filter(user => user.daysSinceChange > 365).length
-    const inactiveUsers = users.filter(user => user.daysSinceAccess >= 90).length
+    const oldPasswords = users.filter(user => user.daysSinceChange > 30).length
+    const inactiveUsers = users.filter(user => user.daysSinceAccess >= 30).length
 
     return (
         <main className="dashboard">
@@ -80,12 +80,12 @@ function App() {
                 </div>
 
                 <div className="summary-card">
-                    <span>Passwords Over 365 Days</span>
+                    <span>Passwords Over 30 Days</span>
                     <h2 className="danger">{oldPasswords}</h2>
                 </div>
 
                 <div className="summary-card">
-                    <span>Inactive 90+ Days</span>
+                    <span>Inactive 30+ Days</span>
                     <h2 className="danger">{inactiveUsers}</h2>
                 </div>
             </section>
