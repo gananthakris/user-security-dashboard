@@ -46,7 +46,7 @@ function App() {
     })
 
     const mfaDisabled = users.filter(user => !user.mfa).length
-    const oldPasswords = users.filter(user => user.daysSinceChange > 30).length
+    const oldPasswords = users.filter(user => user.daysSinceChange >= 30).length
     const inactiveUsers = users.filter(user => user.daysSinceAccess >= 30).length
 
     return (
@@ -136,7 +136,7 @@ function App() {
                                         <td>{user.createDate}</td>
                                         <td>{user.passwordChangedDate}</td>
 
-                                        <td className={user.daysSinceChange > 30 ? 'danger' : ''}>
+                                        <td className={user.daysSinceChange >= 30 ? 'danger' : ''}>
                                             {user.daysSinceChange}
                                         </td>
 
